@@ -24,6 +24,30 @@
           "value": "刻画由修正伽马函数比和 Hurwitz ζ 函数确定的参数，给出其相对于中点的位置及到中点的精确距离。"
         }
       },
+      "review": {
+        "boundary_cases": "For equal inputs the interval is a singleton, the scaled zeta function and ratio logarithm are zero, and both limits are constant. For distinct inputs the endpoint inequalities are strict. A grid point that equals the parameter is excluded by the strict comparison and is reached by the upper end of the bracket.",
+        "correspondence": {
+          "conclusion": "The target gives the unique closed interval solution of the defining identity, strict interior for distinct inputs, the diagonal value and distance, the complete comparison with the midpoint, a bracket at each natural mesh index, and exact limits for the position and the distance.",
+          "correspondence": "The mesh estimate depends only on the input pair and evaluations of the explicitly defined function. Its one mesh width bracket shrinks to zero and the absolute difference from the midpoint gives the distance. The three directions of comparison use the order reversal of the scaled zeta function for distinct inputs.",
+          "definitions": "Equations Two and Three on page three fix the shifted Gamma quotient and the Hurwitz zeta series. The variable argument uses shift one plus the parameter and exponent two. The midpoint and the finite mesh estimates are defined from the two means and from the comparisons in the manuscript.",
+          "hypotheses": "Both variables range independently over the positive real numbers. A distinct pair has a genuine interval and a strictly decreasing scaled zeta function. Equality of inputs is handled using the closed interval in the proof of Corollary Three.",
+          "reviewer": "site-review-y0_3lj__bOgzCV8Js8_IV1oxzNTBmHNmesqit9mtKhM",
+          "scope": "The two questions under item Three are kept together. The exact values use the equal subdivision representation specified in the frozen manuscript, since page five specifies the quantities and leaves their representation open. The separate remainder and expansion questions under items One and Two are outside this target.",
+          "source_statement": "Open Problem Three in Section Two, page five, asks where the parameter of Corollary Three lies between the geometric and arithmetic means and asks for its exact distance from their midpoint."
+        },
+        "dependencies": "The source comparison uses the definitions on page three, Corollaries Two and Three, and the endpoint estimates and continuity argument on pages ten and eleven. The strict lower inequality also follows from the positive logarithmic remainder in the product on page six. The Lean target imports Mathlib.",
+        "domains": "The input pair, the parameter, each competing solution and all function values are real. The Hurwitz series and subdivision sequence have natural indices. Each evaluation in the target occurs within the positive interval of the two means.",
+        "evidence": {
+          "audit_sha256": "436f5b6a0159b6ebe89315a729be69d484da18fae3dbcb06e407b1f8acedc1a1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d188965ea041dc9c7f71fe9cf7ef1fa3e21eb3411f0f675872ad35cc44ad9831"
+        },
+        "nonvacuity": "Positive inputs one and four give a nondegenerate interval from two to five halves. Equal positive inputs supply every singleton case. Mesh index zero is admitted and the denominator is positive at every index.",
+        "preparer": "site-publication-0324963bcc67fe551fd19679eff14e95975a64cd",
+        "reviewer": "site-review-y0_3lj__bOgzCV8Js8_IV1oxzNTBmHNmesqit9mtKhM",
+        "source_sha256": "58bd6e88761a322afb2d43399269f0f0ffe85524eb9dd78d2535449f33f04e94",
+        "target_digest": "35b4b243adc66faad94b33f70340d692d1af0f3196602a379fdc28db9ef980fe"
+      },
       "source": {
         "authors": [
           "Halina Wiśniewska"
@@ -34,7 +58,7 @@
         "revision": "0324963bcc67fe551fd19679eff14e95975a64cd",
         "sha256": "58bd6e88761a322afb2d43399269f0f0ffe85524eb9dd78d2535449f33f04e94"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "35b4b243adc66faad94b33f70340d692d1af0f3196602a379fdc28db9ef980fe"
     }
   }

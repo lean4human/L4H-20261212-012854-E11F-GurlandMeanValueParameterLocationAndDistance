@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $x,y$ be arbitrary positive real numbers. Write $g=\\sqrt{xy}$, $a=(x+y)/2$, and $m=(g+a)/2$ for the geometric mean, the arithmetic mean, and their midpoint, respectively.",
+      "id": "positive-domain-and-means",
+      "lean_fragment": "  ∀ x y : ℝ, 0 < x → 0 < y →\n    let geometricMean := Real.sqrt (x * y)\n    let arithmeticMean := (x + y) / 2\n    let midpoint := (geometricMean + arithmeticMean) / 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nG^\\star(x,y)=\\frac{\\Gamma(1+x)\\Gamma(1+y)}{\\Gamma(1+a)^2},\n\\qquad\n\\zeta(2,1+u)=\\sum_{k=0}^{\\infty}\\frac{1}{(k+1+u)^2}\\quad(u>0).\n$$\nSet $L=\\log G^\\star(x,y)$ and $F(u)=((x-y)/2)^2\\zeta(2,1+u)$. The parameter $t=t(x,y)$ from Corollary Three satisfies $F(t)=L$.",
+      "id": "shifted-ratio-and-zeta",
+      "lean_fragment": "    let logRatio := Real.log\n      (Real.Gamma (1 + x) * Real.Gamma (1 + y) / Real.Gamma (1 + arithmeticMean) ^ 2)\n    let scaledZeta : ℝ → ℝ := fun u =>\n      ((x - y) / 2) ^ 2 * tsum (fun k : ℕ => 1 / ((k : ℝ) + (1 + u)) ^ 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Establish that there is a unique $t$ in $[g,a]$ satisfying $F(t)=L$",
+      "id": "unique-parameter",
+      "lean_fragment": "    ∃ t : ℝ,\n      geometricMean ≤ t ∧ t ≤ arithmeticMean ∧ scaledZeta t = logRatio ∧\n      (∀ u : ℝ, geometricMean ≤ u → u ≤ arithmeticMean → scaledZeta u = logRatio → u = t) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "When $x\\ne y$, the interval in the question is $(g,a)$. When $x=y$, the interval from the proof of the corollary is the singleton $[g,a]=\\{x\\}$. This fixes $t=x$ and gives distance zero on the diagonal.",
+      "id": "endpoints-and-diagonal",
+      "lean_fragment": "      (x ≠ y → geometricMean < t ∧ t < arithmeticMean) ∧\n      (x = y → t = x ∧ |t - midpoint| = 0) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that $t<m$, $t=m$, and $t>m$ correspond respectively to $F(m)<L$, $F(m)=L$, and $F(m)>L$.",
+      "id": "midpoint-trichotomy",
+      "lean_fragment": "      (t < midpoint ↔ scaledZeta midpoint < logRatio) ∧\n      (t = midpoint ↔ scaledZeta midpoint = logRatio) ∧\n      (midpoint < t ↔ logRatio < scaledZeta midpoint) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Lean target uses evaluations at equally spaced points to express the two requested values. For each integer $n\\ge 0$, put\n$$\nh_n=\\frac{a-g}{n+1},\\qquad\nT_n=g+h_n\\,\\#\\{j\\in\\{1,\\ldots,n+1\\}\\mid L<F(g+jh_n)\\}.\n$$",
+      "id": "mesh-definition",
+      "lean_fragment": "    let meshWidth : ℕ → ℝ := fun n =>\n      (arithmeticMean - geometricMean) / ((n : ℝ) + 1)\n    let estimate : ℕ → ℝ := fun n =>\n      geometricMean + meshWidth n * (Finset.sum (Finset.range (n + 1)) fun k =>\n        if logRatio < scaledZeta (geometricMean + ((k : ℝ) + 1) * meshWidth n)\n        then (1 : ℝ)\n        else 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove $T_n\\le t\\le T_n+h_n$ for every $n\\ge 0$.",
+      "id": "mesh-bracket",
+      "lean_fragment": "      (∀ n : ℕ, estimate n ≤ t ∧ t ≤ estimate n + meshWidth n) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The two exact values in this encoding are $\\lim_{n\\to\\infty}T_n=t$ and $\\lim_{n\\to\\infty}|T_n-m|=|t-m|$.",
+      "id": "location-and-distance-limits",
+      "lean_fragment": "      Filter.Tendsto estimate Filter.atTop (nhds t) ∧\n      Filter.Tendsto (fun n : ℕ => |estimate n - midpoint|) Filter.atTop (nhds (|t - midpoint|))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0324963bcc67fe551fd19679eff14e95975a64cd",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement specifies a midpoint comparison and two exact limits obtained from equal subdivisions. Each subdivision gives a lower estimate of the parameter with an error bounded by one mesh width. The same estimates give the exact midpoint distance in the limit.",
+      "credit": "Halina Wiśniewska posed both parts of Open Problem Three and established the defining identity in Corollary Three. Her proof gives existence in the closed interval. The equal subdivision representation belongs to the present formalization.",
+      "motivation": "Corollary Three represents the logarithm of the modified Gurland ratio by a Hurwitz zeta value at a mean value parameter. Open Problem Three asks for its location between the geometric and arithmetic means and its distance from their midpoint.",
+      "statement": "Locate $t(x,y)$ in the interval between the geometric and arithmetic means, determine its position relative to the midpoint, and determine the exact distance $|t(x,y)-m|$ for all positive pairs.\n\nThe Lean target uses evaluations at equally spaced points to express the two requested values. For each integer $n\\ge 0$, put\n$$\nh_n=\\frac{a-g}{n+1},\\qquad\nT_n=g+h_n\\,\\#\\{j\\in\\{1,\\ldots,n+1\\}\\mid L<F(g+jh_n)\\}.\n$$\nEstablish that there is a unique $t$ in $[g,a]$ satisfying $F(t)=L$, with $g<t<a$ when $x\\ne y$. Show that $t<m$, $t=m$, and $t>m$ correspond respectively to $F(m)<L$, $F(m)=L$, and $F(m)>L$. Prove $T_n\\le t\\le T_n+h_n$ for every $n\\ge 0$. The two exact values in this encoding are $\\lim_{n\\to\\infty}T_n=t$ and $\\lim_{n\\to\\infty}|T_n-m|=|t-m|$.",
+      "title": "Location and midpoint distance of the mean value parameter for the modified Gurland ratio"
+    },
+    "zh": {
+      "contribution": "形式化陈述给出与中点比较的判据，并以等距网格的两个极限表达位置与距离。每一级网格给出的估计从下方逼近参数，误差至多为一个网格宽度。到中点的距离由同一组估计的极限给出。",
+      "credit": "Halina Wiśniewska 提出开放问题三的两问，并在推论三给出定义等式。她在证明中得到闭区间内的中值存在性。等距网格表述是本次形式化对所求量的表示。",
+      "motivation": "推论三用中值参数处的赫尔维茨泽塔函数值表示修正古尔兰比的自然对数。开放问题三要求确定该参数在几何平均数与算术平均数之间的位置，并求出它到两者中点的距离。",
+      "statement": "对任意正实数对，确定 $t(x,y)$ 在几何平均数与算术平均数之间的位置及其相对于中点的方向，并求到中点的精确距离 $|t(x,y)-m|$。\n\nLean 目标通过等距取点来表达所求的位置和距离。对每个整数 $n\\ge 0$，令\n$$\nh_n=\\frac{a-g}{n+1},\\qquad\nT_n=g+h_n\\,\\#\\{j\\in\\{1,\\ldots,n+1\\}\\mid L<F(g+jh_n)\\}.\n$$\n证明 $[g,a]$ 中有唯一的 $t$ 满足 $F(t)=L$，且当 $x\\ne y$ 时有 $g<t<a$。证明 $t<m$、$t=m$、$t>m$ 分别等价于 $F(m)<L$、$F(m)=L$、$F(m)>L$，并对每个 $n\\ge 0$ 证明 $T_n\\le t\\le T_n+h_n$。这一表示通过 $\\lim_{n\\to\\infty}T_n=t$ 和 $\\lim_{n\\to\\infty}|T_n-m|=|t-m|$ 给出两个精确值。",
+      "title": "修正 Gurland 比的中值参数位置与中点距离"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-012854-E11F-GurlandMeanValueParameterLocationAndDistance",
+  "review_scope": {
+    "boundary_cases": "For equal inputs the interval is a singleton, the scaled zeta function and ratio logarithm are zero, and both limits are constant. For distinct inputs the endpoint inequalities are strict. A grid point that equals the parameter is excluded by the strict comparison and is reached by the upper end of the bracket.",
+    "correspondence": {
+      "conclusion": "The target gives the unique closed interval solution of the defining identity, strict interior for distinct inputs, the diagonal value and distance, the complete comparison with the midpoint, a bracket at each natural mesh index, and exact limits for the position and the distance.",
+      "correspondence": "The mesh estimate depends only on the input pair and evaluations of the explicitly defined function. Its one mesh width bracket shrinks to zero and the absolute difference from the midpoint gives the distance. The three directions of comparison use the order reversal of the scaled zeta function for distinct inputs.",
+      "definitions": "Equations Two and Three on page three fix the shifted Gamma quotient and the Hurwitz zeta series. The variable argument uses shift one plus the parameter and exponent two. The midpoint and the finite mesh estimates are defined from the two means and from the comparisons in the manuscript.",
+      "hypotheses": "Both variables range independently over the positive real numbers. A distinct pair has a genuine interval and a strictly decreasing scaled zeta function. Equality of inputs is handled using the closed interval in the proof of Corollary Three.",
+      "reviewer": "site-review-y0_3lj__bOgzCV8Js8_IV1oxzNTBmHNmesqit9mtKhM",
+      "scope": "The two questions under item Three are kept together. The exact values use the equal subdivision representation specified in the frozen manuscript, since page five specifies the quantities and leaves their representation open. The separate remainder and expansion questions under items One and Two are outside this target.",
+      "source_statement": "Open Problem Three in Section Two, page five, asks where the parameter of Corollary Three lies between the geometric and arithmetic means and asks for its exact distance from their midpoint."
+    },
+    "dependencies": "The source comparison uses the definitions on page three, Corollaries Two and Three, and the endpoint estimates and continuity argument on pages ten and eleven. The strict lower inequality also follows from the positive logarithmic remainder in the product on page six. The Lean target imports Mathlib.",
+    "domains": "The input pair, the parameter, each competing solution and all function values are real. The Hurwitz series and subdivision sequence have natural indices. Each evaluation in the target occurs within the positive interval of the two means.",
+    "nonvacuity": "Positive inputs one and four give a nondegenerate interval from two to five halves. Equal positive inputs supply every singleton case. Mesh index zero is admitted and the denominator is positive at every index.",
+    "preparer": "site-publication-0324963bcc67fe551fd19679eff14e95975a64cd",
+    "reviewer": "site-review-y0_3lj__bOgzCV8Js8_IV1oxzNTBmHNmesqit9mtKhM",
+    "source_sha256": "58bd6e88761a322afb2d43399269f0f0ffe85524eb9dd78d2535449f33f04e94",
+    "target_digest": "35b4b243adc66faad94b33f70340d692d1af0f3196602a379fdc28db9ef980fe"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Halina Wiśniewska"
+    ],
+    "locator": "Section Two, Open Problem Three, page five",
+    "path": "README.md",
+    "prior_credit": "Halina Wiśniewska posed the question and established the defining identity in Corollary Three. The proof on page eleven places the parameter in the closed interval.",
+    "revision": "0324963bcc67fe551fd19679eff14e95975a64cd",
+    "sha256": "58bd6e88761a322afb2d43399269f0f0ffe85524eb9dd78d2535449f33f04e94"
+  },
+  "source_digest": "58bd6e88761a322afb2d43399269f0f0ffe85524eb9dd78d2535449f33f04e94",
+  "sources": {
+    "README.md": {
+      "sha256": "58bd6e88761a322afb2d43399269f0f0ffe85524eb9dd78d2535449f33f04e94"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ x y : ℝ, 0 < x → 0 < y →\n    let geometricMean := Real.sqrt (x * y)\n    let arithmeticMean := (x + y) / 2\n    let midpoint := (geometricMean + arithmeticMean) / 2\n    let logRatio := Real.log\n      (Real.Gamma (1 + x) * Real.Gamma (1 + y) / Real.Gamma (1 + arithmeticMean) ^ 2)\n    let scaledZeta : ℝ → ℝ := fun u =>\n      ((x - y) / 2) ^ 2 * tsum (fun k : ℕ => 1 / ((k : ℝ) + (1 + u)) ^ 2)\n    let meshWidth : ℕ → ℝ := fun n =>\n      (arithmeticMean - geometricMean) / ((n : ℝ) + 1)\n    let estimate : ℕ → ℝ := fun n =>\n      geometricMean + meshWidth n * (Finset.sum (Finset.range (n + 1)) fun k =>\n        if logRatio < scaledZeta (geometricMean + ((k : ℝ) + 1) * meshWidth n)\n        then (1 : ℝ)\n        else 0)\n    ∃ t : ℝ,\n      geometricMean ≤ t ∧ t ≤ arithmeticMean ∧ scaledZeta t = logRatio ∧\n      (∀ u : ℝ, geometricMean ≤ u → u ≤ arithmeticMean → scaledZeta u = logRatio → u = t) ∧\n      (x ≠ y → geometricMean < t ∧ t < arithmeticMean) ∧\n      (x = y → t = x ∧ |t - midpoint| = 0) ∧\n      (t < midpoint ↔ scaledZeta midpoint < logRatio) ∧\n      (t = midpoint ↔ scaledZeta midpoint = logRatio) ∧\n      (midpoint < t ↔ logRatio < scaledZeta midpoint) ∧\n      (∀ n : ℕ, estimate n ≤ t ∧ t ≤ estimate n + meshWidth n) ∧\n      Filter.Tendsto estimate Filter.atTop (nhds t) ∧\n      Filter.Tendsto (fun n : ℕ => |estimate n - midpoint|) Filter.atTop (nhds (|t - midpoint|))\n",
+    "state": "preparing",
+    "target_digest": "35b4b243adc66faad94b33f70340d692d1af0f3196602a379fdc28db9ef980fe"
+  },
+  "target_id": "proposition"
+}

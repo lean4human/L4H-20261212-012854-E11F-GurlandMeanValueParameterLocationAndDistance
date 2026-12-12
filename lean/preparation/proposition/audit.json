@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The means coincide exactly for equal positive inputs, giving the single endpoint used in the diagonal clause.",
+      "clause": "positive-domain-and-means",
+      "conclusion": "The three local definitions specify the endpoints and center used by the parameter, distance and comparison obligations.",
+      "definitions": "The geometric mean is the real square root of the product, the arithmetic mean is half the sum, and the midpoint is half the sum of the two means.",
+      "dependencies": "The proof uses the arithmetic and geometric mean inequality and the ordinary real square root, addition and division.",
+      "hypotheses": "Both inputs must be strictly positive. This makes each mean positive and gives their indicated order by the arithmetic and geometric mean inequality.",
+      "nonvacuity": "Inputs one and four are valid and give distinct endpoints, while one and one gives a valid singleton.",
+      "quantifiers": "Lean universally quantifies a pair of real numbers before both strict positivity hypotheses, so the inputs vary independently.",
+      "scope_and_credit": "The endpoints come from Wiśniewska’s question on page five. The name for their midpoint is introduced in the frozen manuscript.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "On equal inputs the ratio is one and the squared half difference is zero, giving zero for both sides of the defining identity.",
+      "clause": "shifted-ratio-and-zeta",
+      "conclusion": "The Lean expressions give the natural logarithm and the scaled Hurwitz zeta value on the exact domain where the paper equates them.",
+      "definitions": "The logarithm uses Gamma at one plus each input and the square of Gamma at one plus the arithmetic mean. The scaled zeta function uses the squared half difference times the inverse squared terms shifted by one plus its argument.",
+      "dependencies": "Page three gives the quotient and series in Equations Two and Three. Corollary Three on page four supplies the exponent, shift and scaling.",
+      "hypotheses": "The input Gamma arguments are positive and the denominator is positive. All sampled zeta arguments are positive, so the shifted inverse square series is summable.",
+      "nonvacuity": "The pair one and four has positive Gamma arguments and a nonzero squared half difference, so the scaled zeta term is active.",
+      "quantifiers": "After the positive pair is fixed, the scaled zeta function takes a real argument and its series ranges over all naturals starting at zero.",
+      "scope_and_credit": "Wiśniewska supplies the modified quotient and defining identity. The Lean series retains the actual shift, including its integer part.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For distinct inputs the scale is positive and the function is strictly decreasing. For equal inputs the interval itself fixes the only witness.",
+      "clause": "unique-parameter",
+      "conclusion": "Lean requires a witness in the closed interval realizing the equality, and forces every competing witness in that interval to be the same real number.",
+      "definitions": "The comparison uses the same scaled Hurwitz zeta function and ratio logarithm as the previous clause and the same two means as interval bounds.",
+      "dependencies": "Page four gives the identity and bounds. The proof of Corollary Three on page eleven uses the closed interval and the strictly decreasing unscaled zeta value.",
+      "hypotheses": "Corollary Two brackets the logarithm by the scaled endpoint values and Corollary Three uses continuity on this interval.",
+      "nonvacuity": "The intermediate value argument applies on the nonempty interval for every positive pair, including the genuine interval for inputs one and four.",
+      "quantifiers": "Each admissible pair has a real witness. Every real competing witness is compared only after it satisfies both interval bounds and the defining equality.",
+      "scope_and_credit": "The existence assertion is due to Wiśniewska. Uniqueness is the corresponding determination of the parameter on the stated interval.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The open interval in the statement on page four has no point for equal inputs. The closed interval used in the page eleven proof has exactly the common input.",
+      "clause": "endpoints-and-diagonal",
+      "conclusion": "The distinct case requires the witness strictly between the two means. The equal case explicitly fixes the witness as the common input and the distance as zero.",
+      "definitions": "The strict endpoint bounds use the geometric and arithmetic means. The distance on the diagonal is the absolute difference from their midpoint.",
+      "dependencies": "The lower comparison uses the positive correction in Equations Twelve through Fourteen on page six. The upper comparison uses the product logarithm estimate on pages ten and eleven and the endpoint ordering.",
+      "hypotheses": "For distinct inputs the product terms from page six and the upper bound terms from page ten are positive. Their logarithm comparisons are strict in the defining endpoint bounds.",
+      "nonvacuity": "The pair one and four tests a nonempty open interval and any equal positive pair tests the degenerate interval.",
+      "quantifiers": "Both implications quantify through the same positive pair and refer to the same unique witness. Equality and inequality of the two inputs cover every pair.",
+      "scope_and_credit": "The strict interior is the interval specified by Wiśniewska. The diagonal clause follows the closed interval in her proof and makes its degenerate value explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal inputs give equal witness and midpoint, and both function values in the comparison are zero. The two strict comparisons are false on each side.",
+      "clause": "midpoint-trichotomy",
+      "conclusion": "A witness below the midpoint has a midpoint function value below the logarithm. Equality corresponds to equality. A witness above has a midpoint function value above the logarithm.",
+      "definitions": "The midpoint is the average of the endpoints and is used as another argument of the same scaled zeta function.",
+      "dependencies": "The defining equality and the monotonicity used in the proof of Corollary Three yield the order equivalences recorded in Lean.",
+      "hypotheses": "For distinct inputs the scaled zeta function is strictly decreasing on the positive interval containing the witness and the midpoint.",
+      "nonvacuity": "For inputs one and four the midpoint is strictly between distinct endpoints and is an admissible argument for the shifted series.",
+      "quantifiers": "The three biconditionals apply to the unique witness for every positive real pair and include the exact equality case.",
+      "scope_and_credit": "The midpoint comparison specifies the requested location in Open Problem Three. The manuscript gives an input dependent criterion using the defining function.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index zero only the upper endpoint is sampled. For equal inputs the width vanishes and every sample is the common input.",
+      "clause": "mesh-definition",
+      "conclusion": "The finite sum of real indicators evaluates the cardinality in the manuscript, with the same inequality direction, endpoints and step size.",
+      "definitions": "The width is the difference of the means divided by the subdivision index increased by one. The estimate adds one width to the lower endpoint for each sample satisfying the strict comparison.",
+      "dependencies": "The Lean natural range counts exactly the positive indices through the subdivision count after adding one to each index.",
+      "hypotheses": "Both means are positive and ordered, so all sampled points between them are in the domain of the shifted Hurwitz series.",
+      "nonvacuity": "For inputs one and four the denominator is positive for each natural index and the width is positive, yielding a nondegenerate subdivision.",
+      "quantifiers": "Every natural subdivision index is permitted. The finite index in Lean starts at zero and the sample point uses that index increased by one.",
+      "scope_and_credit": "The frozen manuscript introduces the subdivision as a representation of the location asked for by Wiśniewska on page five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If the witness is a sample point, the strict test excludes it and the upper bound attains it. On the diagonal both bounds are the witness.",
+      "clause": "mesh-bracket",
+      "conclusion": "The estimate is at most the witness, and the witness is at most the estimate plus one mesh width. Both inequalities are weak.",
+      "definitions": "The lower endpoint of the bracket is the estimate defined by the counted samples and the upper endpoint adds exactly one mesh width.",
+      "dependencies": "This clause depends on the finite cardinality interpretation, the endpoint bounds, and the monotonicity of the scaled function away from the diagonal.",
+      "hypotheses": "For distinct inputs the defining equality and strict decrease make the successful comparisons exactly the grid points below the witness.",
+      "nonvacuity": "At index zero the bracket always contains the witness by the two interval bounds. Finer subdivisions reduce the error width for distinct inputs.",
+      "quantifiers": "The mesh bracket is a universal bound over all natural indices for the same witness fixed by the defining identity.",
+      "scope_and_credit": "The bracket is part of the frozen representation and gives a quantitative localization for the first question on page five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For equal inputs the first sequence is constant at the common input and the distance sequence is constantly zero.",
+      "clause": "location-and-distance-limits",
+      "conclusion": "The Lean neighborhood limits give the parameter itself and its exact nonnegative distance from the midpoint, in the order used in the manuscript.",
+      "definitions": "The first sequence is the mesh estimate. The second sequence takes the absolute difference of the same estimate and the fixed midpoint.",
+      "dependencies": "The limits use real convergence, the one width bracket, and continuity of the real absolute value of the difference from the midpoint.",
+      "hypotheses": "The width tends to zero for every fixed pair and the bracket controls the location error. Continuity of the absolute difference transfers convergence to the distance.",
+      "nonvacuity": "For distinct inputs one may make the positive mesh width arbitrarily small by increasing the natural index, so the limits determine actual values.",
+      "quantifiers": "Both limits are for the natural mesh index tending to infinity with the positive inputs and their unique witness fixed.",
+      "scope_and_credit": "The two limits answer the two quantities asked for in Open Problem Three using the representation introduced by the frozen manuscript.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d188965ea041dc9c7f71fe9cf7ef1fa3e21eb3411f0f675872ad35cc44ad9831",
+  "repository": "lean4human/L4H-20261212-012854-E11F-GurlandMeanValueParameterLocationAndDistance",
+  "reviewer_operation": "site-review-y0_3lj__bOgzCV8Js8_IV1oxzNTBmHNmesqit9mtKhM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Page five asks for both the location of the Corollary Three parameter and its distance to the midpoint. The frozen target keeps both quantities for all positive pairs with the source gamma ratio, zeta shift and defining equality. It uses strict interior for distinct inputs and follows the closed interval proof on page eleven for the equal input case. Its midpoint criterion and two explicit equal mesh limits depend only on the input pair and recover the requested quantities. The statements on convergence of the logarithmic remainder and the expansion in items One and Two concern a different limit and belong to the separate remainder record.",
+  "source_digest": "58bd6e88761a322afb2d43399269f0f0ffe85524eb9dd78d2535449f33f04e94",
+  "target_id": "proposition"
+}
