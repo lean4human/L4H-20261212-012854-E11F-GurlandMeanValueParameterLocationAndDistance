@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-012854-E11F-GurlandMeanValueParameterLocationAndDistance",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Locate $t(x,y)$ in the interval between the geometric and arithmetic means, determine its position relative to the midpoint, and determine the exact distance $|t(x,y)-m|$ for all positive pairs.\n\nThe Lean target uses evaluations at equally spaced points to express the two requested values. For each integer $n\\ge 0$, put\n$$\nh_n=\\frac{a-g}{n+1},\\qquad\nT_n=g+h_n\\,\\#\\{j\\in\\{1,\\ldots,n+1\\}\\mid L<F(g+jh_n)\\}.\n$$\nEstablish that there is a unique $t$ in $[g,a]$ satisfying $F(t)=L$, with $g<t<a$ when $x\\ne y$. Show that $t<m$, $t=m$, and $t>m$ correspond respectively to $F(m)<L$, $F(m)=L$, and $F(m)>L$. Prove $T_n\\le t\\le T_n+h_n$ for every $n\\ge 0$. The two exact values in this encoding are $\\lim_{n\\to\\infty}T_n=t$ and $\\lim_{n\\to\\infty}|T_n-m|=|t-m|$.",
+          "title": "Location and midpoint distance of the mean value parameter for the modified Gurland ratio",
+          "value": "Identify the position of the parameter defined by the modified gamma ratio and Hurwitz zeta, including its comparison with the midpoint and its exact distance from that midpoint."
+        },
+        "zh": {
+          "statement": "对任意正实数对，确定 $t(x,y)$ 在几何平均数与算术平均数之间的位置及其相对于中点的方向，并求到中点的精确距离 $|t(x,y)-m|$。\n\nLean 目标通过等距取点来表达所求的位置和距离。对每个整数 $n\\ge 0$，令\n$$\nh_n=\\frac{a-g}{n+1},\\qquad\nT_n=g+h_n\\,\\#\\{j\\in\\{1,\\ldots,n+1\\}\\mid L<F(g+jh_n)\\}.\n$$\n证明 $[g,a]$ 中有唯一的 $t$ 满足 $F(t)=L$，且当 $x\\ne y$ 时有 $g<t<a$。证明 $t<m$、$t=m$、$t>m$ 分别等价于 $F(m)<L$、$F(m)=L$、$F(m)>L$，并对每个 $n\\ge 0$ 证明 $T_n\\le t\\le T_n+h_n$。这一表示通过 $\\lim_{n\\to\\infty}T_n=t$ 和 $\\lim_{n\\to\\infty}|T_n-m|=|t-m|$ 给出两个精确值。",
+          "title": "修正 Gurland 比的中值参数位置与中点距离",
+          "value": "刻画由修正伽马函数比和 Hurwitz ζ 函数确定的参数，给出其相对于中点的位置及到中点的精确距离。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Halina Wiśniewska"
+        ],
+        "locator": "Section Two, Open Problem Three, page five",
+        "path": "README.md",
+        "prior_credit": "Halina Wiśniewska posed the question and established the defining identity in Corollary Three. The proof on page eleven places the parameter in the closed interval.",
+        "revision": "0324963bcc67fe551fd19679eff14e95975a64cd",
+        "sha256": "58bd6e88761a322afb2d43399269f0f0ffe85524eb9dd78d2535449f33f04e94"
+      },
+      "state": "preparing",
+      "target_digest": "35b4b243adc66faad94b33f70340d692d1af0f3196602a379fdc28db9ef980fe"
+    }
+  }
 }
